@@ -1,7 +1,7 @@
-'use client';
-import { useState, useEffect } from 'react';
-import { signIn, useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+"use client";
+import { useState, useEffect } from "react";
+import { signIn, useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import {
   Box,
   Button,
@@ -11,54 +11,61 @@ import {
   Paper,
   Alert,
   CircularProgress,
-} from '@mui/material';
-import { useAuthStore } from '@/store/authStore';
+} from "@mui/material";
+import { useAuthStore } from "@/store/authStore";
 
 export default function LoginPage() {
-  const [username, setUsername] = useState('emilys'); // Default for demo
-  const [password, setPassword] = useState('emilyspass'); // Default for demo
-  const [error, setError] = useState('');
+  const [username, setUsername] = useState("emilys"); // Default for demo
+  const [password, setPassword] = useState("emilyspass"); // Default for demo
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  
+
   const { data: session, status } = useSession();
   const router = useRouter();
   const setAuth = useAuthStore((state) => state.setAuth);
 
   useEffect(() => {
-    if (status === 'authenticated') {
+    if (status === "authenticated") {
       // Sync with Zustand if needed
       if (session?.accessToken) {
         setAuth(session.accessToken as string, session.user);
       }
-      router.push('/dashboard/users');
+      router.push("/dashboard/users");
     }
   }, [status, session, router, setAuth]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError('');
+    setError("");
 
     try {
-      const result = await signIn('credentials', {
+      const result = await signIn("credentials", {
         username,
         password,
         redirect: false,
       });
 
       if (result?.error) {
-        setError('Invalid username or password');
+        setError("Invalid username or password");
       }
     } catch (err) {
-      setError('An error occurred. Please try again.');
+      setError("An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  if (status === 'loading') {
+  if (status === "loading") {
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+        }}
+      >
         <CircularProgress />
       </Box>
     );
@@ -67,10 +74,10 @@ export default function LoginPage() {
   return (
     <Box
       sx={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        background: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
       }}
     >
       <Container maxWidth="xs">
@@ -78,13 +85,19 @@ export default function LoginPage() {
           elevation={24}
           sx={{
             p: 4,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
             borderRadius: 4,
           }}
         >
-          <Typography component="h1" variant="h4" sx={{ fontWeight: 'bold' }} color="primary" gutterBottom>
+          <Typography
+            component="h1"
+            variant="h4"
+            sx={{ fontWeight: "bold" }}
+            color="primary"
+            gutterBottom
+          >
             Admin Login
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -92,12 +105,12 @@ export default function LoginPage() {
           </Typography>
 
           {error && (
-            <Alert severity="error" sx={{ width: '100%', mb: 2 }}>
+            <Alert severity="error" sx={{ width: "100%", mb: 2 }}>
               {error}
             </Alert>
           )}
 
-          <Box component="form" onSubmit={handleSubmit} sx={{ width: '100%' }}>
+          <Box component="form" onSubmit={handleSubmit} sx={{ width: "100%" }}>
             <TextField
               margin="normal"
               required
@@ -127,12 +140,16 @@ export default function LoginPage() {
               sx={{
                 py: 1.5,
                 borderRadius: 2,
-                fontSize: '1rem',
-                fontWeight: 'bold',
-                boxShadow: '0 4px 14px 0 rgba(99, 102, 241, 0.39)',
+                fontSize: "1rem",
+                fontWeight: "bold",
+                boxShadow: "0 4px 14px 0 rgba(99, 102, 241, 0.39)",
               }}
             >
-              {loading ? <CircularProgress size={24} color="inherit" /> : 'Sign In'}
+              {loading ? (
+                <CircularProgress size={24} color="inherit" />
+              ) : (
+                "Sign In"
+              )}
             </Button>
           </Box>
         </Paper>
